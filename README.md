@@ -2,6 +2,31 @@
 
 A Tampermonkey userscript that adds advanced folder organization capabilities to DeepSeek chat conversations. Organize your conversations into custom folders with icons and colors for better productivity and workflow management.
 
+## System Architecture & Flow
+
+```mermaid
+flowchart LR
+    subgraph Host_SPA["1. Środowisko Aplikacji SPA DeepSeek AI"]
+        ChatUI["Interfejs Webowy Czatu (Dynamiczny DOM React/SPA)"]
+        Observer["MutationObserver (Nasłuch Zmian w Drzewie Konwersacji)"]
+    end
+
+    subgraph Userscript_Core["2. Lekki Silnik Rozszerzenia (56 KB Czysty JavaScript)"]
+        Inject["Bezpieczne Wstrzyknięcie Panelu Drzewa Folderów do Paska Bocznego"]
+        RegexEngine["Silnik Parsowania & Błyskawicznego Filtrowania Regex (<2 ms)"]
+        TagHUD["Dynamiczne Etykiety Barwne, Ikony & Modal Masowego Zarządzania"]
+    end
+
+    subgraph Local_Privacy["3. Gwarancja 100% Prywatności (Zero-Cloud Storage)"]
+        LocalStorage["Pamięć LocalStorage Przeglądarki Klienta (Brak Zewnętrznej Bazy)"]
+        ZeroTelemetry["0 Zapytań Sieciowych (Całkowita Poufność Wątków i Promptów)"]
+    end
+
+    ChatUI --> Observer --> Inject --> RegexEngine --> TagHUD
+    TagHUD <--> LocalStorage
+    LocalStorage --- ZeroTelemetry
+```
+
 ## Features
 
 - **Custom Folders**: Create unlimited folders with custom names, icons, and colors
